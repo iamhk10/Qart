@@ -137,7 +137,7 @@ npx firebase-tools emulators:exec --project demo-qart --only auth,firestore,func
 cd owner_app && flutter analyze && flutter test
 ```
 
-The emulators need Java 21 and the rules tests need Node 24.
+The emulators need Java 25 and the rules tests need Node 24.
 
 ## Publishing
 

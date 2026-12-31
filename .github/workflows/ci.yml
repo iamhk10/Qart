@@ -32,7 +32,7 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "25"
       - name: Install
         run: |
           mkdir -p "$RUNNER_TEMP/qart-logs"
@@ -113,7 +113,7 @@ jobs:
             done
             cp pubspec.lock "$RUNNER_TEMP/apk/"
           } 2>&1 | tee "$RUNNER_TEMP/qart-logs/build-apk.log"
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: qart-android
           path: ${{ runner.temp }}/apk/
