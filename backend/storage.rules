@@ -1,0 +1,22 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isOwner(rid) {
+      return request.auth != null
+        && firestore.get(/databases/(default)/documents/restaurants/$(rid)/private/config).data.ownerUid
+          == request.auth.uid;
+    }
+
+    match /restaurants/{rid}/menu/{fileName} {
+      allow read: if true;
+      allow create, update: if isOwner(rid)
+        && request.resource.size < 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if isOwner(rid);
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
