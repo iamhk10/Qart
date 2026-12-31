@@ -24,6 +24,7 @@ jobs:
   backend:
     name: Backend and web
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -45,7 +46,7 @@ jobs:
       - name: Security rules and end-to-end tests on the emulators
         run: |
           npx --yes firebase-tools@16 emulators:exec --project demo-qart --only auth,firestore,functions \
-            "cd backend/functions && node --test test/rules.test.js && node --test test/e2e.test.js && node --test test/handlers.test.js" \
+            "cd backend/functions && node --test --test-force-exit test/rules.test.js && node --test --test-force-exit test/e2e.test.js && node --test --test-force-exit test/handlers.test.js" \
             2>&1 | tee "$RUNNER_TEMP/qart-logs/emulator-tests.log"
       - name: Report failure
         if: failure()
@@ -54,6 +55,7 @@ jobs:
   android:
     name: Android APK
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     defaults:
       run:
         working-directory: owner_app
@@ -125,6 +127,7 @@ jobs:
   ios:
     name: iOS build check
     runs-on: macos-latest
+    timeout-minutes: 40
     defaults:
       run:
         working-directory: owner_app

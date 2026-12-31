@@ -6,8 +6,8 @@
   "engines": { "node": "22" },
   "scripts": {
     "test": "node --test test/handlers.test.js",
-    "test:rules": "node --test test/rules.test.js",
-    "test:e2e": "node --test test/e2e.test.js",
+    "test:rules": "node --test --test-force-exit test/rules.test.js",
+    "test:e2e": "node --test --test-force-exit test/e2e.test.js",
     "seed": "node scripts/seed.js"
   },
   "dependencies": {

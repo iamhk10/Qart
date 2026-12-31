@@ -133,7 +133,7 @@ off for Qart, and keep the notification volume up.
 ```bash
 npm --prefix backend/functions test       # order logic, in memory
 npx firebase-tools emulators:exec --project demo-qart --only auth,firestore,functions \
-  "cd backend/functions && node --test test/rules.test.js && node --test test/e2e.test.js"
+  "cd backend/functions && node --test --test-force-exit test/rules.test.js && node --test --test-force-exit test/e2e.test.js"
 cd owner_app && flutter analyze && flutter test
 ```
 
